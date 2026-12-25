@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-25
+
 ### Added
 
 - `StravaClient.revoke()` and `OAuthManager.revoke()` to deauthorize the app and clear the token store
@@ -25,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - All API requests now honour the configured `baseUrl`, including `uploads.create()`, `routes.downloadAsGPX()` and `routes.downloadAsTCX()`
   (previously hardcoded `https://www.strava.com/api/v3`)
 - The default base URL is now defined once (`DEFAULT_BASE_URL`) and shared by the client and HTTP layer
+- Type generation uses `@pinta365/openapi-typegen` 0.1.0 (fixes arrays of union types, e.g. activity `tags`), with `propertyNaming: "camel"`
 
 ### Deprecated
 
@@ -95,7 +98,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `activities.analyze()` - Comprehensive activity analysis with zones, laps, best efforts, and computed insights
   - `athletes.getStatsWithActivities()` - Athlete profile with stats, recent activities, and gear
 
-[Unreleased]: https://github.com/Pinta365/strava/compare/v0.0.3...HEAD
-[0.0.3]: https://github.com/Pinta365/strava/compare/v0.0.2...v0.0.3
+[Unreleased]: https://github.com/Pinta365/strava/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Pinta365/strava/compare/0.0.3...v0.1.0
+[0.0.3]: https://github.com/Pinta365/strava/compare/v0.0.2...0.0.3
 [0.0.2]: https://github.com/Pinta365/strava/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/Pinta365/strava/releases/tag/v0.0.1

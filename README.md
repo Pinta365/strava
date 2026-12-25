@@ -6,7 +6,7 @@ A cross-runtime TypeScript client for the Strava API v3. Works on Deno, Node.js 
 
 - ✅ **Type-safe**: Full TypeScript support with generated types from Swagger specification
 - ✅ **Cross-runtime**: Works on Deno, Node.js, Bun, and browsers
-- ✅ **OAuth 2.0**: Complete authentication flow with automatic token refresh
+- ✅ **OAuth 2.0**: Complete authentication flow with automatic token refresh and token revocation
 - ✅ **Rate limiting**: Built-in rate limit handling and queue management
 - ✅ **Request optimization**: Automatic request deduplication and retry logic
 - ✅ **Opinionated helpers**: Key normalization (snake_case → camelCase), date transformations, response flattening, computed fields
@@ -126,6 +126,21 @@ const details = await client.activities.getWithDetails(123456);
 // Get activity streams
 const streams = await client.streams.getForActivity(123456, {
     types: ["time", "distance", "latlng", "altitude", "heartrate"],
+});
+
+// Update an activity: tags and visibility (visibility can only be made more restrictive)
+await client.activities.update(123456, {
+    name: "Evening walk",
+    sportType: "Walk",
+    tags: { WithPet: true, Recovery: true },
+    visibility: "followers_only",
+});
+
+// Upload an activity file
+const upload = await client.uploads.create({
+    file: fitFileBytes,
+    dataType: "fit",
+    visibility: "only_me",
 });
 
 // Clean up resources when done (important for long-running processes)
@@ -378,7 +393,7 @@ const profile = await client.athletes.getStatsWithActivities(athleteId, {
 
 ## Error Handling
 
-The library provides custom error classes:
+The library provides custom error classes. Every resource method throws them, including `uploads.create()` and the route GPX/TCX downloads:
 
 ```typescript
 import { StravaAuthError, StravaError, StravaNotFoundError, StravaRateLimitError, StravaServerError, StravaValidationError } from "@pinta365/strava";
