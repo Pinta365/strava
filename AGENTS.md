@@ -47,6 +47,14 @@ For manual testing and experimentation, use files in `local_test/`:
 
 - Create test scripts as needed for API interaction testing
 
+### Live API Testing
+
+Read-only smoke tests against the real Strava API (local only, never in CI):
+
+1. Fill in `local_test/.env` (template: `.env.example`) with a Strava API app's credentials; set the app's callback domain to `localhost`
+2. `deno task live:auth` once: browser login, tokens are saved to `local_test/.strava-tokens.json`
+3. `deno task live:smoke`: calls every read endpoint for the authenticated athlete and prints pass/fail plus the rate-limit headers
+
 These files are gitignored and can be modified freely for development.
 
 ## Guidelines

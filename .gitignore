@@ -1,3 +1,4 @@
 local_test/
 npm/
 .strava-tokens.json
+.env

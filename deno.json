@@ -5,7 +5,9 @@
     "tasks": {
         "pre:push": "deno fmt --check && deno lint && deno check mod.ts && deno test -A",
         "build:npm": "deno run -A scripts/build_npm.ts",
-        "generate:types": "deno run -A scripts/generate_types.ts"
+        "generate:types": "deno run -A scripts/generate_types.ts",
+        "live:auth": "deno run -A --env-file=local_test/.env scripts/live/auth.ts",
+        "live:smoke": "deno run -A --env-file=local_test/.env scripts/live/smoke.ts"
     },
     "fmt": {
         "indentWidth": 4,

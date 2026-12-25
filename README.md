@@ -54,6 +54,15 @@ bunx jsr add @pinta365/strava
 bun add @pinta365/strava
 ```
 
+## Requirements
+
+- A Strava API application (create one at https://www.strava.com/settings/api), with its Authorization Callback Domain set to the host of your
+  redirect URI.
+- **Since June 2026, Standard-tier API access requires an active Strava subscription** on the account that owns the app. Without one, the app is
+  marked inactive and every API call fails with `403 Forbidden` (`{"resource":"Application","field":"Status","code":"Inactive"}`), even though the
+  OAuth login still succeeds. Extended Access apps are exempt.
+- Standard-tier apps can only connect a limited number of athletes unless Strava approves more.
+
 ## Quick Start
 
 ### 1. Generate Types (First Time)
@@ -410,6 +419,23 @@ try {
     }
 }
 ```
+
+## Known Issues
+
+These issues are known in the current release and not yet fixed:
+
+- `activities.getKudoers()` calls `/activities/{id}/kudoers`, but the API endpoint is `/activities/{id}/kudos`. As a result,
+  `activities.getWithDetails()` fails too.
+- `routes.list()` calls `/athlete/routes`, but the API endpoint is `/athletes/{id}/routes`.
+- `activities.delete()` calls an endpoint that the Strava API does not provide.
+- `segments.star()` sends `starred` as a query parameter, but the API expects form data.
+- The rate limiter does not track the daily limit or the separate read limits. Strava sends both windows in one header, e.g.
+  `X-RateLimit-Limit: 200,2000`, and the read limits in separate `X-ReadRateLimit-*` headers.
+- Requests that fail with a timeout or 5xx error are retried and deduplicated for every method, including `POST`/`PUT`. A failed `activities.create()`
+  can therefore create a duplicate activity. Set `retries: { maxAttempts: 1 }` to disable retries if this matters to you.
+- The token's `scope` from Strava is not saved, so `getScopes()` always returns an empty list.
+- Error messages do not include Strava's `errors` details (for example the "Application Status Inactive" reason).
+- `GET /segments/starred` and `GET /athlete/zones` are not wrapped yet.
 
 ## OAuth Scopes
 
