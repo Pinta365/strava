@@ -35,6 +35,39 @@ export function normalizeKeys<T>(data: T): T {
 }
 
 /**
+ * Convert a camelCase key to snake_case.
+ */
+function toSnakeCase(key: string): string {
+    return key.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+}
+
+/**
+ * Convert the top-level camelCase keys of a request body to snake_case.
+ *
+ * Strava expects snake_case keys (`start_date_local`, `elapsed_time`, `sport_type`, `gear_id`, ...), while this library uses
+ * camelCase keys in its TypeScript APIs. Only the **top-level** keys are converted — request bodies such as activity
+ * create/update are flat — so nested objects are left completely untouched. This matters for the activity `tags` map, whose
+ * keys ("WithPet", "Recovery", ...) must be preserved exactly as-is. Keys that are already snake_case are returned unchanged,
+ * making this function idempotent. Arrays, primitives, `Date` and `null`/`undefined` are returned as-is.
+ *
+ * @param data - Request body to convert
+ * @returns A shallow copy with top-level keys converted to snake_case
+ */
+export function snakeCaseKeys<T>(data: T): T {
+    if (data === null || data === undefined || typeof data !== "object" || Array.isArray(data) || data instanceof Date) {
+        return data;
+    }
+
+    const result: Record<string, unknown> = {};
+
+    for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
+        result[toSnakeCase(key)] = value;
+    }
+
+    return result as T;
+}
+
+/**
  * Transform ISO date strings to Date objects
  * @param data - Data to transform
  * @returns Data with Date objects instead of ISO strings

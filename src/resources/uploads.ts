@@ -4,6 +4,7 @@
 
 import type { StravaClient } from "../client.ts";
 import type { Upload } from "../types/api.ts";
+import { createErrorFromResponse } from "../http/request.ts";
 import { validatePositiveInteger } from "../utils/validators.ts";
 
 /**
@@ -24,6 +25,8 @@ export interface CreateUploadOptions {
     dataType?: "fit" | "fit.gz" | "tcx" | "tcx.gz" | "gpx" | "gpx.gz";
     /** External ID for the activity */
     externalId?: string;
+    /** Set the activity's visibility. Can only be a more restrictive visibility setting than the current one */
+    visibility?: "followers_only" | "only_me";
 }
 
 /**
@@ -66,10 +69,13 @@ export class UploadsResource {
         if (options.externalId) {
             formData.append("external_id", options.externalId);
         }
+        if (options.visibility) {
+            formData.append("visibility", options.visibility);
+        }
 
         // Use direct fetch for multipart/form-data
         const token = await this.getAccessToken();
-        const response = await fetch("https://www.strava.com/api/v3/uploads", {
+        const response = await fetch(`${this.client.baseUrl}/uploads`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${token}`,
@@ -78,8 +84,7 @@ export class UploadsResource {
         });
 
         if (!response.ok) {
-            const error = await response.json().catch(() => ({ message: response.statusText }));
-            throw new Error(`Upload failed: ${error.message || response.statusText}`);
+            throw await createErrorFromResponse(response);
         }
 
         return await response.json() as Upload;

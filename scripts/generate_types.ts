@@ -29,6 +29,8 @@ async function main(): Promise<void> {
     await generateTypes(SWAGGER_URL, {
         output: OUTPUT_FILE,
         indent: getIndentConfig(),
+        // Keep camelCase to match the client's default response key normalization (normalizeKeys: true)
+        propertyNaming: "camel",
     });
     // Format to match project style (e.g. line width from deno.json)
     const formatProcess = new Deno.Command(Deno.execPath(), {

@@ -147,6 +147,7 @@ const client = new StravaClient({
 
     // HTTP options
     baseUrl: "https://www.strava.com/api/v3",
+    oauthBaseUrl: "https://www.strava.com/api/v3/oauth",
     timeout: 30000,
 
     // Retry configuration
@@ -170,6 +171,32 @@ const client = new StravaClient({
     addComputedFields: true, // Add computed properties (see below) (default: true)
 });
 ```
+
+### Base URL
+
+Strava has announced a **future** API base URL, `https://v3.api.strava.com`. It is **not live yet**; availability is expected to be announced in
+early 2027. Until then the default remains `https://www.strava.com/api/v3`. Once Strava confirms availability you can opt in with the `baseUrl`
+option:
+
+```typescript
+const client = new StravaClient({
+    clientId: "...",
+    clientSecret: "...",
+    baseUrl: "https://v3.api.strava.com",
+});
+```
+
+> **Note:** The previously announced `https://api-v3.strava.com` was withdrawn and must **not** be used.
+
+All API requests honour `baseUrl`, including `uploads.create()`, `routes.downloadAsGPX()` and `routes.downloadAsTCX()`. A trailing slash is allowed
+and handled. OAuth URLs are not changing and remain on `www.strava.com`; the OAuth base can be overridden with the `oauthBaseUrl` option (the revoke
+endpoint is derived from it).
+
+### Token Revocation
+
+Deauthorize the app and clear the stored token with `client.revoke()`. This calls the Strava revoke endpoint
+(`POST https://www.strava.com/oauth/revoke`) using the stored refresh token (falling back to the access token) and then clears the token store. This
+endpoint will become the **only** deauthorization endpoint from 2027-06-01.
 
 ### Token Storage
 
@@ -287,7 +314,8 @@ The client provides resource namespaces for different API endpoints:
 - `client.activities` - Activity CRUD and operations
 - `client.segments` - Segment information and exploration
 - `client.segmentEfforts` - Segment effort data
-- `client.clubs` - Club information and members
+- `client.clubs` - Club information. Strava removed the club members, activities and admins endpoints on 2026-09-01; the corresponding methods
+  (`getMembers`, `getActivities`, `getAdmins`) are deprecated and now fail.
 - `client.gears` - Gear information
 - `client.routes` - Route information and downloads
 - `client.uploads` - Activity file uploads
