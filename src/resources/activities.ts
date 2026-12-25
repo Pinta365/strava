@@ -9,6 +9,7 @@ import type {
     DetailedActivity,
     DetailedSegmentEffort,
     Lap,
+    SportType,
     StreamSet,
     SummaryActivity,
     SummaryAthlete,
@@ -33,13 +34,35 @@ export interface ListActivitiesOptions {
 }
 
 /**
+ * Activity tags keyed by tag name.
+ *
+ * Only the tags you include are changed (set to `true` to add, `false` to remove); any tag you omit is left unchanged. Any tag
+ * outside the supported set is rejected. `Commute` is set here rather than via the legacy `commute` parameter, and the two
+ * cannot be combined in the same request.
+ */
+export interface ActivityTags {
+    /** Tag the activity as having been done with a pet */
+    WithPet?: boolean;
+    /** Tag the activity as a recovery activity */
+    Recovery?: boolean;
+    /** Tag the activity as a competition */
+    Competition?: boolean;
+    /** Tag the activity as being for a cause */
+    ForACause?: boolean;
+    /** Tag the activity as a commute */
+    Commute?: boolean;
+}
+
+/**
  * Data for creating a new activity
  */
 export interface CreateActivityData {
     /** Activity name */
     name: string;
-    /** Activity type (e.g., "Run", "Ride") */
+    /** Activity type (e.g., "Run", "Ride"). Deprecated in favour of `sportType` */
     type: string;
+    /** Sport type. Strava prefers this over `type` when both are provided */
+    sportType?: SportType;
     /** Start date in ISO 8601 format */
     startDateLocal: string;
     /** Elapsed time in seconds */
@@ -50,8 +73,12 @@ export interface CreateActivityData {
     distance?: number;
     /** Whether activity was done on trainer */
     trainer?: boolean;
-    /** Whether activity is a commute */
+    /** Whether activity is a commute. Cannot be combined with `tags.Commute` in the same request */
     commute?: boolean;
+    /** Activity tags to set. Only the included tags change; cannot be combined with the legacy `commute` parameter */
+    tags?: ActivityTags;
+    /** Set the activity's visibility. Can only be made MORE restrictive than the current setting */
+    visibility?: "followers_only" | "only_me";
 }
 
 /**
@@ -74,8 +101,12 @@ export interface UpdateActivityData {
     distance?: number;
     /** Whether activity was done on trainer */
     trainer?: boolean;
-    /** Whether activity is a commute */
+    /** Whether activity is a commute. Cannot be combined with `tags.Commute` in the same request */
     commute?: boolean;
+    /** Activity tags to set. Only the included tags change; cannot be combined with the legacy `commute` parameter */
+    tags?: ActivityTags;
+    /** Set the activity's visibility. Can only be made MORE restrictive than the current setting */
+    visibility?: "followers_only" | "only_me";
     /** Gear ID */
     gearId?: string;
 }

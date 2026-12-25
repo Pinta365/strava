@@ -6,10 +6,10 @@ import { StravaAuthError, StravaError, StravaNotFoundError, StravaRateLimitError
 import type { RateLimiter } from "./rate-limiter.ts";
 import type { RequestDeduplicator } from "./deduplication.ts";
 import { withRetry } from "./retry.ts";
-import { applyTransformations } from "../utils/transformers.ts";
+import { applyTransformations, snakeCaseKeys } from "../utils/transformers.ts";
 import type { RateLimitInfo, RequestConfig, RetryConfig } from "../types/common.ts";
+import { DEFAULT_BASE_URL } from "../constants.ts";
 
-const DEFAULT_BASE_URL = "https://www.strava.com/api/v3";
 const DEFAULT_TIMEOUT = 30000;
 
 interface RequestOptions {
@@ -77,9 +77,12 @@ function buildQueryString(query?: Record<string, string | number | boolean | und
 }
 
 /**
- * Create error from response
+ * Create a typed error from an HTTP response.
+ *
+ * Maps the status code to the appropriate {@link StravaError} subclass. Exported so that the direct-fetch paths (uploads,
+ * route downloads) can produce the same typed errors as the rest of the library.
  */
-async function createErrorFromResponse(response: Response): Promise<StravaError> {
+export async function createErrorFromResponse(response: Response): Promise<StravaError> {
     const statusCode = response.status;
     let errorData: unknown;
 
@@ -168,7 +171,7 @@ export function request<T>(config: RequestConfig, options: RequestOptions = {}):
             const response = await fetch(url, {
                 method: config.method,
                 headers,
-                body: config.body ? JSON.stringify(config.body) : undefined,
+                body: config.body ? JSON.stringify(snakeCaseKeys(config.body)) : undefined,
                 signal: controller.signal,
             });
 

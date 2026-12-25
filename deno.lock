@@ -1,37 +1,38 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@cross/deepmerge@1": "1.0.0",
-    "jsr:@cross/dir@^1.1.0": "1.1.1",
-    "jsr:@cross/env@1": "1.0.3",
+    "jsr:@cross/deepmerge@2": "2.0.0",
+    "jsr:@cross/dir@^1.1.0": "1.3.3",
+    "jsr:@cross/env@1": "1.0.6",
     "jsr:@cross/fs@~0.1.11": "0.1.14",
     "jsr:@cross/fs@~0.1.14": "0.1.14",
-    "jsr:@cross/runtime@1": "1.2.1",
+    "jsr:@cross/runtime@1": "1.0.0",
     "jsr:@cross/runtime@1.0": "1.0.0",
     "jsr:@cross/runtime@^1.2.1": "1.2.1",
     "jsr:@cross/test@^0.0.14": "0.0.14",
     "jsr:@cross/utils@0.16": "0.16.0",
-    "jsr:@pinta365/openapi-typegen@^0.0.3": "0.0.3",
-    "jsr:@std/assert@^1.0.16": "1.0.18",
-    "jsr:@std/internal@^1.0.12": "1.0.12",
-    "jsr:@std/path@^1.0.8": "1.1.4",
-    "jsr:@std/yaml@^1.0.11": "1.0.11",
+    "jsr:@pinta365/openapi-typegen@0.1": "0.1.0",
+    "jsr:@std/assert@^1.0.16": "1.0.19",
+    "jsr:@std/internal@^1.0.12": "1.0.14",
+    "jsr:@std/internal@^1.0.14": "1.0.14",
+    "jsr:@std/path@^1.0.8": "1.1.6",
+    "jsr:@std/yaml@^1.0.11": "1.3.0",
     "npm:@types/node@*": "24.2.0"
   },
   "jsr": {
-    "@cross/deepmerge@1.0.0": {
-      "integrity": "1e1318a74e31ba1959b9aa0acae8bd417b806f74ffd25ac07c90e12f83ad6b1d"
+    "@cross/deepmerge@2.0.0": {
+      "integrity": "19664284f7c123f52a33fa8f9c97b2d21025d01f4e1ebf8c12f120d74a84b7dc"
     },
-    "@cross/dir@1.1.1": {
-      "integrity": "b90bd555fb1c145c38b3925c319a92ace4c7de200512dbc9347b70ce7b8a4324",
+    "@cross/dir@1.3.3": {
+      "integrity": "399275e1636bff91ce289669c007f471b94e1ed566c23c799684452bc4e8b872",
       "dependencies": [
         "jsr:@cross/env",
         "jsr:@cross/runtime@1",
         "jsr:@cross/utils"
       ]
     },
-    "@cross/env@1.0.3": {
-      "integrity": "218d2dd68bec55cf047d1670a8bddc304b9c011a8ad22e647afa916bb796c8b4",
+    "@cross/env@1.0.6": {
+      "integrity": "0bc03c2572ce362f425bca65f47999d0f800def678c4fb880b344793c0924fae",
       "dependencies": [
         "jsr:@cross/deepmerge",
         "jsr:@cross/runtime@1"
@@ -65,30 +66,30 @@
         "jsr:@cross/runtime@1"
       ]
     },
-    "@pinta365/openapi-typegen@0.0.3": {
-      "integrity": "9b09e7f10395310a15f26bc168c160fe9f2f0c9928d38bf598877c37bb6569f5",
+    "@pinta365/openapi-typegen@0.1.0": {
+      "integrity": "213f54b2acd97ab0f12b45ea67a2b84bfdf76908c83e59ce9fe22a46177bb12b",
       "dependencies": [
         "jsr:@cross/fs@~0.1.14",
         "jsr:@std/yaml"
       ]
     },
-    "@std/assert@1.0.18": {
-      "integrity": "270245e9c2c13b446286de475131dc688ca9abcd94fc5db41d43a219b34d1c78",
+    "@std/assert@1.0.19": {
+      "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
       "dependencies": [
-        "jsr:@std/internal"
+        "jsr:@std/internal@^1.0.12"
       ]
     },
-    "@std/internal@1.0.12": {
-      "integrity": "972a634fd5bc34b242024402972cd5143eac68d8dffaca5eaa4dba30ce17b027"
+    "@std/internal@1.0.14": {
+      "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
     },
-    "@std/path@1.1.4": {
-      "integrity": "1d2d43f39efb1b42f0b1882a25486647cb851481862dc7313390b2bb044314b5",
+    "@std/path@1.1.6": {
+      "integrity": "c68485c2a4dfbb5ae3cc74fae4e8c4e5d874cf8a8ed12927917235c758b46cbe",
       "dependencies": [
-        "jsr:@std/internal"
+        "jsr:@std/internal@^1.0.14"
       ]
     },
-    "@std/yaml@1.0.11": {
-      "integrity": "bd139ce77f2d06cbed3713c8b26d301d2a2e12ecc7986130a268107e212143ee"
+    "@std/yaml@1.3.0": {
+      "integrity": "b250103854378b8b36cbff0fe95aec017d3d9ce86b489c67605180c602fb4922"
     }
   },
   "npm": {
@@ -106,7 +107,7 @@
     "dependencies": [
       "jsr:@cross/runtime@^1.2.1",
       "jsr:@cross/test@^0.0.14",
-      "jsr:@pinta365/openapi-typegen@^0.0.3",
+      "jsr:@pinta365/openapi-typegen@0.1",
       "jsr:@std/assert@^1.0.16"
     ]
   }

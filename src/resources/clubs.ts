@@ -37,6 +37,9 @@ export class ClubsResource {
 
     /**
      * Get club members
+     *
+     * @deprecated Strava removed the club members endpoint (GET /clubs/{id}/members) on 2026-09-01. This method is retained for
+     * backward compatibility but the request will now fail (e.g. with a 404). See the Strava API changelog for details.
      */
     async getMembers(id: number, options?: { page?: number; perPage?: number }): Promise<SummaryAthlete[]> {
         validatePositiveInteger(id, "id");
@@ -49,6 +52,9 @@ export class ClubsResource {
 
     /**
      * Get club activities
+     *
+     * @deprecated Strava removed the club activities endpoint (GET /clubs/{id}/activities) on 2026-09-01. This method is retained
+     * for backward compatibility but the request will now fail (e.g. with a 404). See the Strava API changelog for details.
      */
     async getActivities(id: number, options?: { page?: number; perPage?: number }): Promise<ClubActivity[]> {
         validatePositiveInteger(id, "id");
@@ -61,6 +67,9 @@ export class ClubsResource {
 
     /**
      * Get club admins
+     *
+     * @deprecated Strava removed the club admins endpoint (GET /clubs/{id}/admins) on 2026-09-01. This method is retained for
+     * backward compatibility but the request will now fail (e.g. with a 404). See the Strava API changelog for details.
      */
     async getAdmins(id: number, options?: { page?: number; perPage?: number }): Promise<SummaryAthlete[]> {
         validatePositiveInteger(id, "id");

@@ -5,10 +5,18 @@
 import { request } from "./http/request.ts";
 import { RateLimiter } from "./http/rate-limiter.ts";
 import { RequestDeduplicator } from "./http/deduplication.ts";
-import { OAuthManager } from "./auth/oauth.ts";
+import { DEFAULT_OAUTH_BASE_URL, OAuthManager } from "./auth/oauth.ts";
 import { getDefaultTokenStore, type TokenStore } from "./auth/token-store.ts";
 import type { StravaScope } from "./auth/scopes.ts";
 import type { RateLimitStrategy, RequestConfig, RetryConfig } from "./types/common.ts";
+import { DEFAULT_BASE_URL } from "./constants.ts";
+
+/**
+ * Strip trailing slashes from a base URL so paths can be appended without producing a double slash.
+ */
+function stripTrailingSlash(url: string): string {
+    return url.replace(/\/+$/, "");
+}
 
 /**
  * Client configuration options
@@ -22,8 +30,21 @@ export interface ClientOptions {
     redirectUri?: string;
     /** Token storage implementation (default: auto-detected based on runtime) */
     tokenStore?: TokenStore;
-    /** Base URL for API requests (default: "https://www.strava.com/api/v3") */
+    /**
+     * Base URL for API requests (default: "https://www.strava.com/api/v3").
+     *
+     * Strava has announced a future base URL `https://v3.api.strava.com`. It is not live yet; availability is expected to be
+     * announced in early 2027. You can opt in via this option once Strava confirms. The previously announced
+     * `https://api-v3.strava.com` was withdrawn and must not be used.
+     */
     baseUrl?: string;
+    /**
+     * OAuth base URL for the authorize/token endpoints (default: "https://www.strava.com/api/v3/oauth").
+     *
+     * OAuth URLs are not changing, but this can be overridden (e.g. for testing against a mock server). The revoke endpoint is
+     * derived from this value.
+     */
+    oauthBaseUrl?: string;
     /** Request timeout in milliseconds (default: 30000) */
     timeout?: number;
     /** Retry configuration */
@@ -80,7 +101,8 @@ export class StravaClient {
      */
     constructor(options: ClientOptions) {
         this.options = {
-            baseUrl: options.baseUrl || "https://www.strava.com/api/v3",
+            baseUrl: stripTrailingSlash(options.baseUrl || DEFAULT_BASE_URL),
+            oauthBaseUrl: stripTrailingSlash(options.oauthBaseUrl || DEFAULT_OAUTH_BASE_URL),
             timeout: options.timeout || 30000,
             retries: options.retries || {},
             rateLimitStrategy: options.rateLimitStrategy || "queue",
@@ -99,10 +121,18 @@ export class StravaClient {
             this.options.clientId,
             this.options.clientSecret,
             this.options.tokenStore,
+            this.options.oauthBaseUrl,
         );
 
         this.rateLimiter = new RateLimiter(this.options.rateLimitStrategy);
         this.deduplicator = new RequestDeduplicator(this.options.deduplicationWindow);
+    }
+
+    /**
+     * The configured API base URL (without a trailing slash), used for all API requests.
+     */
+    get baseUrl(): string {
+        return this.options.baseUrl;
     }
 
     /**
@@ -121,6 +151,16 @@ export class StravaClient {
      */
     async refreshToken(): Promise<void> {
         await this.oauthManager.refreshToken();
+    }
+
+    /**
+     * Revoke the stored token (deauthorize the app) and clear the token store.
+     *
+     * Revokes the stored refresh token, falling back to the access token, via Strava's revoke endpoint, then clears the token
+     * store. This endpoint will become the ONLY deauthorization endpoint from 2027-06-01.
+     */
+    async revoke(): Promise<void> {
+        await this.oauthManager.revoke();
     }
 
     /**

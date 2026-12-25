@@ -11,8 +11,13 @@ export type { AuthCredentials, ClientOptions } from "./src/client.ts";
 // Error classes
 export { StravaAuthError, StravaError, StravaNotFoundError, StravaRateLimitError, StravaServerError, StravaValidationError } from "./src/errors.ts";
 
+// Constants
+export { DEFAULT_BASE_URL } from "./src/constants.ts";
+export { DEFAULT_OAUTH_BASE_URL, DEFAULT_OAUTH_REVOKE_URL, getRevokeUrl } from "./src/auth/oauth.ts";
+
 // Auth
-export { exchangeCode, getAuthorizationUrl, OAuthManager, refreshAccessToken } from "./src/auth/oauth.ts";
+export { exchangeCode, getAuthorizationUrl, OAuthManager, refreshAccessToken, revokeToken } from "./src/auth/oauth.ts";
+export type { TokenTypeHint } from "./src/auth/oauth.ts";
 export { formatScopes, hasAllScopes, hasScope, parseScopes, StravaScope, validateScopes } from "./src/auth/scopes.ts";
 export type { TokenData, TokenStore } from "./src/auth/token-store.ts";
 export { FileSystemTokenStore, getDefaultTokenStore, LocalStorageTokenStore, MemoryTokenStore } from "./src/auth/token-store.ts";

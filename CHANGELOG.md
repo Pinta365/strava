@@ -7,6 +7,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `StravaClient.revoke()` and `OAuthManager.revoke()` to deauthorize the app and clear the token store
+- `revokeToken()` OAuth helper that calls `POST https://www.strava.com/oauth/revoke` with HTTP Basic auth (the only deauthorization endpoint from
+  2027-06-01)
+- `DEFAULT_BASE_URL` constant and a public read-only `StravaClient.baseUrl` accessor
+- `oauthBaseUrl` client option to override the OAuth base URL (revoke endpoint derived from it)
+- Types regenerated from the live Strava Swagger spec: new `SportType` values (`Basketball`, `Cricket`, `Dance`, `HybridRacing`, `Padel`,
+  `PhysicalTherapy`, `Volleyball`), `id_str` on activities/athletes, activity `tags`, `UpdatableActivity.tags` and `UpdatableActivity.visibility`
+- `CreateActivityData`/`UpdateActivityData`: `tags` (add/remove activity tags; `Commute` cannot be combined with the legacy `commute` parameter) and
+  `visibility` (can only be made more restrictive: `followers_only` or `only_me`); `sportType` is now also available on `CreateActivityData`
+- `CreateUploadOptions.visibility` (appended to the upload as the `visibility` form field)
+
+### Changed
+
+- All API requests now honour the configured `baseUrl`, including `uploads.create()`, `routes.downloadAsGPX()` and `routes.downloadAsTCX()`
+  (previously hardcoded `https://www.strava.com/api/v3`)
+- The default base URL is now defined once (`DEFAULT_BASE_URL`) and shared by the client and HTTP layer
+
+### Deprecated
+
+- `clubs.getMembers()`, `clubs.getActivities()` and `clubs.getAdmins()` — Strava removed these endpoints on 2026-09-01
+
+### Fixed
+
+- JSON request bodies are now sent with snake_case keys (e.g. `start_date_local`, `elapsed_time`, `sport_type`, `gear_id`) instead of camelCase
+- `uploads.create()` and `routes.downloadAsGPX()`/`downloadAsTCX()` now throw the library's typed errors (`StravaAuthError`, `StravaNotFoundError`,
+  `StravaRateLimitError`, `StravaServerError`, `StravaError`) instead of plain `Error`
+
 ## [0.0.3] - 2026-01-04
 
 ### Added

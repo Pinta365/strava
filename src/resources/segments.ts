@@ -39,6 +39,8 @@ export class SegmentsResource {
 
     /**
      * Explore segments
+     *
+     * Note: since 2026-09-01 this endpoint is restricted to approved Extended Access Tier apps.
      */
     async explore(options: ExploreSegmentsOptions): Promise<ExplorerResponse> {
         const [south, west, north, east] = options.bounds;

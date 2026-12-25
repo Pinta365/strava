@@ -4,6 +4,7 @@
 
 import type { StravaClient } from "../client.ts";
 import type { Route } from "../types/api.ts";
+import { createErrorFromResponse } from "../http/request.ts";
 import { validatePositiveInteger } from "../utils/validators.ts";
 import { buildPaginationQuery } from "../utils/pagination.ts";
 
@@ -40,14 +41,14 @@ export class RoutesResource {
      */
     async downloadAsGPX(id: number): Promise<string> {
         validatePositiveInteger(id, "id");
-        const response = await fetch(`https://www.strava.com/api/v3/routes/${id}/export_gpx`, {
+        const response = await fetch(`${this.client.baseUrl}/routes/${id}/export_gpx`, {
             headers: {
                 "Authorization": `Bearer ${await this.getAccessToken()}`,
             },
         });
 
         if (!response.ok) {
-            throw new Error(`Failed to download GPX: ${response.statusText}`);
+            throw await createErrorFromResponse(response);
         }
 
         return response.text();
@@ -58,14 +59,14 @@ export class RoutesResource {
      */
     async downloadAsTCX(id: number): Promise<string> {
         validatePositiveInteger(id, "id");
-        const response = await fetch(`https://www.strava.com/api/v3/routes/${id}/export_tcx`, {
+        const response = await fetch(`${this.client.baseUrl}/routes/${id}/export_tcx`, {
             headers: {
                 "Authorization": `Bearer ${await this.getAccessToken()}`,
             },
         });
 
         if (!response.ok) {
-            throw new Error(`Failed to download TCX: ${response.statusText}`);
+            throw await createErrorFromResponse(response);
         }
 
         return response.text();
